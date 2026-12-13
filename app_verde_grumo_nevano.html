@@ -241,6 +241,7 @@ select.fi{-webkit-appearance:none;}
   </div>
 </div>
 
+<script src="./supabase-client.js?v=1"></script>
 <script>
 // ── AREE ─────────────────────────────────────────────────────────────────────
 const AREAS=[
@@ -307,19 +308,26 @@ const MESI=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Ag
 
 function gdb(k,d=[]){try{return JSON.parse(localStorage.getItem('gvn_'+k)||JSON.stringify(d));}catch{return d;}}
 
-// ── Sincronizzazione remota disattivata in sicurezza ─────────────────────────
-// Il precedente token GitHub era incorporato nel client pubblico: non riutilizzarlo.
-// La sincronizzazione verrà riattivata tramite Supabase Auth + RLS.
+// ── Sincronizzazione Supabase ───────────────────────────────────────────────
 let _syncTimer=null;
 async function syncGH(){
   const el=document.getElementById('sync-dot');
-  if(el){
-    el.style.background='#ef6c00';
-    el.title='Sincronizzazione remota sospesa: accesso sicuro in configurazione';
+  try{
+    await GVNAuth.syncCollections(gints(),gnl());
+    if(el){el.style.background='#4caf50';el.title='Sincronizzato '+new Date().toLocaleTimeString();}
+  }catch(e){
+    if(el){el.style.background='#ef5350';el.title='Errore sincronizzazione';}
+    console.error('Sincronizzazione Supabase:',e);
   }
 }
 // ─────────────────────────────────────────────────────────
-function sdb(k,v){localStorage.setItem('gvn_'+k,JSON.stringify(v));if(k!=='shift'||v===null){clearTimeout(_syncTimer);_syncTimer=setTimeout(syncGH,3000);}}
+function sdb(k,v){
+  localStorage.setItem('gvn_'+k,JSON.stringify(v));
+  if(k==='ints'||k==='nonlavoro'){
+    clearTimeout(_syncTimer);
+    _syncTimer=setTimeout(syncGH,900);
+  }
+}
 function gset(){return gdb('settings',{alertDays:14});}
 function saveSettings(){const s=gset();s.alertDays=parseInt(document.getElementById('alertThreshold')?.value||14);sdb('settings',s);}
 function gints(){
@@ -1043,11 +1051,28 @@ function seedStorico(){
 // ── INIT ──────────────────────────────────────────────────────────────────────
 document.querySelectorAll('.mo').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');});});
 window.addEventListener('DOMContentLoaded',()=>{
-  // Seed dimostrativi disattivati: non inserire più dati fittizi nei registri.
-  renderHome();
-  if('serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js').catch(()=>{});
-  }
+  GVNAuth.init({onReady:async()=>{
+    // Conserva una copia locale di eventuali vecchie registrazioni; non importarle automaticamente.
+    if(!localStorage.getItem('gvn_legacy_local_backup')){
+      const legacy={};
+      ['ints','nonlavoro','sched','shift'].forEach(k=>{
+        const v=localStorage.getItem('gvn_'+k);
+        if(v!==null)legacy[k]=v;
+      });
+      localStorage.setItem('gvn_legacy_local_backup',JSON.stringify({savedAt:new Date().toISOString(),data:legacy}));
+    }
+    try{
+      const cloud=await GVNAuth.loadData();
+      localStorage.setItem('gvn_ints',JSON.stringify(cloud.ints));
+      localStorage.setItem('gvn_nonlavoro',JSON.stringify(cloud.nonlavoro));
+      localStorage.setItem('gvn_sched',JSON.stringify(cloud.sched));
+      localStorage.setItem('gvn_shift','null');
+      renderHome();
+      if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+    }catch(e){
+      alert('Impossibile caricare i dati dal server: '+(e.message||'errore di connessione'));
+    }
+  }});
 });
 </script>
 </body>
