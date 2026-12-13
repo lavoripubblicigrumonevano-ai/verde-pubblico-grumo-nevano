@@ -173,6 +173,7 @@ async function loadData() {
     if(status)status.textContent='Errore caricamento: '+(e.message||'connessione non disponibile');
     const alerts=document.getElementById('alerts-box');
     if(alerts)alerts.innerHTML='<div class="alert orange">⚠️ Impossibile caricare i dati riservati.</div>';
+    throw e;
   }
 }
 
