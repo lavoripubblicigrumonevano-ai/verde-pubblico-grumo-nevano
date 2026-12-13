@@ -577,7 +577,7 @@ function renderLog() {
       titolo = (lbls[entry.obj.motivo]||entry.obj.motivo||'Assenza');
       sub = `${entry.obj.turno==='am'?'Mattina':'Pomeriggio'}${entry.obj.nota?' · '+entry.obj.nota:''}`;
     }
-    return `<div class="log-entry">
+    return `<div class="log-entry" data-kind="${entry.tipo}">
       <div class="log-date">${fmtDate(entry.data)}</div>
       <div class="log-ico">${ico}</div>
       <div class="log-tx"><strong>${escapeHTML(titolo)}</strong><small>${escapeHTML(sub)}</small></div>
