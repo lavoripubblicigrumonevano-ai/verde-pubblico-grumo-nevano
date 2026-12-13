@@ -379,7 +379,7 @@ function renderWeekTable() {
         const i0 = dayInts[0];
         const a = AREAS.find(x=>x.id===i0.areaId);
                 const ore = dayInts.reduce((s,i)=>s+(i.ore||0),0);
-        html += '<td class="ok" title="'+(a?a.nome:'Area '+i0.areaId)+'" style="text-align:center;"><div style="font-size:22px;">'+ico+'</div><div style="font-size:10px;color:#2e7d32;font-weight:600;">'+ore+'h</div></td>';
+        html += '<td class="ok" title="'+escapeHTML(a?a.nome:'Area '+i0.areaId)+'" style="text-align:center;"><div style="display:flex;justify-content:center;">'+getAreaIcon(i0.areaId,30)+'</div><div style="font-size:10px;color:#2e7d32;font-weight:700;">'+ore+'h</div></td>';
       } else {
         if (ds > today) {
           html += '<td style="text-align:center;color:#ccc;font-size:11px;">—</td>';
