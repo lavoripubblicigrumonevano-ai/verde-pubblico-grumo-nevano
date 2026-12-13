@@ -120,6 +120,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 
 <div class="status-bar" id="status-bar">Auto-aggiornamento ogni 60 secondi</div>
 
+<script src="./supabase-client.js?v=1"></script>
 <script>
 const AREAS=[
   {id:1,  nome:"Scuola Via Vespucci",             tipo:"scuola"},
@@ -159,14 +160,20 @@ let gData = null;
 var rpPeriod = "sett";
 
 async function loadData() {
-  const status = document.getElementById('status-bar');
-  if (status) status.textContent = 'Dashboard temporaneamente sospesa per proteggere i dati: accesso autenticato in configurazione.';
-  const alerts = document.getElementById('alerts-box');
-  if (alerts) alerts.innerHTML = '<div class="alert orange">🔒 Accesso temporaneamente sospeso. I dati non vengono più caricati dal file pubblico.</div>';
-  ['kpi-grid','week-view','month-view','trim-view','siti-view','log-view'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.innerHTML = '';
-  });
+  const status=document.getElementById('status-bar');
+  if(status)status.textContent='Caricamento dati riservati…';
+  try{
+    const cloud=await GVNAuth.loadData();
+    gData={ts:new Date().toISOString(),ints:cloud.ints,nonlavoro:cloud.nonlavoro,sched:cloud.sched,shift:null};
+    render();
+    const st=document.getElementById('sync-time');
+    if(st)st.textContent=new Date(gData.ts).toLocaleString('it-IT');
+    if(status)status.textContent='Dati aggiornati da Supabase · accesso autenticato';
+  }catch(e){
+    if(status)status.textContent='Errore caricamento: '+(e.message||'connessione non disponibile');
+    const alerts=document.getElementById('alerts-box');
+    if(alerts)alerts.innerHTML='<div class="alert orange">⚠️ Impossibile caricare i dati riservati.</div>';
+  }
 }
 
 function render() {
@@ -548,8 +555,8 @@ function renderLog() {
   document.getElementById('log-view').innerHTML = html;
 }
 
-// Avvio
-loadData();
+// Avvio con verifica del ruolo supervisore.
+GVNAuth.init({role:'supervisore',onReady:async()=>{await loadData();}});
 </script>
 </body>
 </html>
