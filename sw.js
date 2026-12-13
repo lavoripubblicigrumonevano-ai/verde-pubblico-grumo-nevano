@@ -1,4 +1,4 @@
-const CACHE = 'verde-gn-v12';
+const CACHE = 'verde-gn-v13';
 const FILES = [
   './app_verde_grumo_nevano.html',
   './supabase-client.js',
