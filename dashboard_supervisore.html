@@ -177,6 +177,10 @@ async function loadData() {
   }
 }
 
+function escapeHTML(value) {
+  return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
 function render() {
   if (!gData) return;
   renderAlerts();
@@ -550,7 +554,7 @@ function renderLog() {
     return `<div class="log-entry">
       <div class="log-date">${fmtDate(entry.data)}</div>
       <div class="log-ico">${ico}</div>
-      <div class="log-tx"><strong>${titolo}</strong><small>${sub}</small></div>
+      <div class="log-tx"><strong>${escapeHTML(titolo)}</strong><small>${escapeHTML(sub)}</small></div>
     </div>`;
   }).join('');
   document.getElementById('log-view').innerHTML = html;
