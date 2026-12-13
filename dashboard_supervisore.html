@@ -6,32 +6,32 @@
 <title>Dashboard Supervisore — Verde Pubblico Grumo Nevano</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f4f0;color:#1a2e1a;min-height:100vh;}
-.hdr{background:linear-gradient(160deg,#1b5e20,#2e7d32);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 8px rgba(0,0,0,.2);}
-.hdr img{height:48px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.3));}
-.hdr-tx h1{font-size:17px;font-weight:700;}
-.hdr-tx p{font-size:11px;opacity:.8;margin-top:2px;}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f7f4;color:#172b1b;min-height:100vh;}
+.hdr{background:linear-gradient(115deg,#123b22 0%,#1d6535 58%,#2d7b43 100%);color:#fff;padding:16px max(20px,calc((100vw - 1180px)/2));display:flex;align-items:center;gap:16px;box-shadow:0 5px 22px rgba(17,58,32,.18);position:sticky;top:0;z-index:20;}
+.hdr img{height:52px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.3));}
+.hdr-tx h1{font-size:19px;font-weight:750;letter-spacing:-.3px;}
+.hdr-tx p{font-size:12px;opacity:.82;margin-top:3px;}
 .hdr-right{margin-left:auto;text-align:right;font-size:11px;opacity:.8;}
 .hdr-right #sync-time{font-size:12px;font-weight:600;}
-.container{max-width:960px;margin:0 auto;padding:16px;}
+.container{max-width:1220px;margin:0 auto;padding:24px 22px 40px;}
 /* ALERTS */
 .alerts{margin-bottom:14px;}
-.alert{border-radius:10px;padding:12px 16px;margin-bottom:8px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;animation:pulse 2s infinite;}
+.alert{border-radius:12px;padding:13px 16px;margin-bottom:9px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650;box-shadow:0 2px 10px rgba(20,50,25,.04);}
 .alert.red{background:#ffebee;border-left:4px solid #c62828;color:#b71c1c;}
 .alert.orange{background:#fff3e0;border-left:4px solid #e65100;color:#bf360c;}
 .alert.green{background:#e8f5e9;border-left:4px solid #2e7d32;color:#1b5e20;}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+@keyframes pulse{0%,100%{opacity:1}}
 /* KPI GRID */
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:14px;}
-.kpi{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 6px rgba(0,0,0,.08);text-align:center;}
-.kpi-val{font-size:28px;font-weight:700;color:#2e7d32;line-height:1;}
+.kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 0 18px;}
+.kpi{background:#fff;border:1px solid #e6eee7;border-radius:15px;padding:17px 15px;box-shadow:0 4px 16px rgba(24,62,34,.045);text-align:left;min-height:104px;}
+.kpi-val{font-size:30px;font-weight:800;color:#216b39;line-height:1.05;letter-spacing:-1px;}
 .kpi-val.or{color:#e65100;}
 .kpi-val.rd{color:#c62828;}
 .kpi-val.bl{color:#1565c0;}
-.kpi-lbl{font-size:11px;color:#5a7a5a;margin-top:4px;}
+.kpi-lbl{font-size:11px;color:#718174;margin-top:8px;font-weight:650;letter-spacing:.15px;}
 /* SECTION */
-.section{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 6px rgba(0,0,0,.08);}
-.sec-title{font-size:14px;font-weight:700;color:#1b5e20;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.section{background:#fff;border:1px solid #e7eee8;border-radius:17px;padding:20px;margin-bottom:16px;box-shadow:0 5px 22px rgba(24,62,34,.045);}
+.sec-title{font-size:15px;font-weight:800;color:#183d24;margin-bottom:15px;display:flex;align-items:center;gap:8px;}
 /* SETTIMANA TABLE */
 .week-table{width:100%;border-collapse:collapse;font-size:12px;}
 .week-table th{background:#e8f5e9;color:#1b5e20;padding:6px 8px;text-align:center;border:1px solid #c8e6c9;font-size:11px;}
@@ -60,9 +60,35 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .log-tx{flex:1;}
 .log-tx strong{font-size:13px;display:block;}
 .log-tx small{font-size:11px;color:#777;}
-.refresh-btn{background:#2e7d32;color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:13px;font-weight:600;cursor:pointer;float:right;margin-top:-4px;}
-.status-bar{text-align:center;padding:8px;font-size:11px;color:#888;margin-top:4px;}
+.refresh-btn{background:#216b39;color:#fff;border:0;border-radius:9px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;margin-left:auto;transition:background .2s,transform .2s;}.refresh-btn:hover{background:#174d2a;transform:translateY(-1px);}
+.status-bar{text-align:center;padding:14px;font-size:11px;color:#718174;margin-top:4px;}
 .no-data{text-align:center;padding:30px;color:#999;font-size:13px;}
+ 
+/* DASHBOARD PRO */
+.page-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:4px 0 18px;}
+.page-intro h2{font-size:22px;letter-spacing:-.6px;color:#173b23;margin-bottom:4px}
+.page-intro p{font-size:12px;color:#77857a}
+.kpi:before{content:"";display:block;width:28px;height:3px;border-radius:3px;background:#d8eadb;margin-bottom:13px}
+.kpi:nth-child(2):before{background:#a9c8e8}.kpi:nth-child(3):before{background:#83b994}.kpi:nth-child(4):before{background:#e8c58b}.kpi:nth-child(5):before{background:#e6a9a9}.kpi:nth-child(6):before{background:#b8afe5}
+.table-wrap{width:100%;overflow:auto;border:1px solid #edf1ed;border-radius:11px}
+.siti-table th{position:sticky;top:0;z-index:1}
+.siti-table td:first-child{font-weight:650;color:#294a31}
+.siti-table tbody tr:nth-child(even){background:#fbfdfb}
+.siti-table tbody tr:hover td{background:#f1f8f2}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.search-input{min-width:210px;max-width:100%;border:1px solid #dce7dd;border-radius:9px;padding:9px 11px;font:inherit;font-size:12px;color:#203b27;outline:none}
+.search-input:focus{border-color:#5b9b6b;box-shadow:0 0 0 3px #e6f3e8}
+.action-btn{border:1px solid #dce7dd;background:#f8fbf8;color:#315b3b;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.action-btn:hover{background:#eaf4eb}
+.log-entry{padding:12px 4px;border-bottom:1px solid #edf1ed;gap:12px}
+.log-date{min-width:76px;font-size:11px;font-weight:650;color:#657568}
+.log-tx strong{font-size:13px;color:#243d29}
+.log-tx small{font-size:11px;color:#718174;line-height:1.5}
+.week-table{min-width:560px}
+.week-table th{padding:10px 8px}
+.week-table td{padding:10px 8px}
+@media(max-width:900px){.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.hdr{padding:12px 14px;gap:10px}.hdr img{height:40px}.hdr-tx h1{font-size:15px}.hdr-tx p{font-size:10px}.hdr-right{font-size:9px}.hdr-right #sync-time{font-size:10px}.container{padding:15px 12px 28px}.page-intro{display:block;margin:2px 0 14px}.page-intro h2{font-size:19px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpi{padding:14px;min-height:94px}.kpi-val{font-size:26px}.section{padding:14px;border-radius:14px}.sec-title{font-size:14px;flex-wrap:wrap}.refresh-btn{padding:8px 10px}.search-input{width:100%;min-width:0}.toolbar{align-items:stretch}.action-btn{flex:1}.log-date{min-width:62px}.week-table{font-size:11px}}
 </style>
 </head>
 <body>
@@ -161,14 +187,14 @@ var rpPeriod = "sett";
 
 async function loadData() {
   const status=document.getElementById('status-bar');
-  if(status)status.textContent='Caricamento dati riservati…';
+  if(status)status.textContent='Aggiornamento dei dati riservati…';
   try{
     const cloud=await GVNAuth.loadData();
     gData={ts:new Date().toISOString(),ints:cloud.ints,nonlavoro:cloud.nonlavoro,sched:cloud.sched,shift:null};
     render();
     const st=document.getElementById('sync-time');
     if(st)st.textContent=new Date(gData.ts).toLocaleString('it-IT');
-    if(status)status.textContent='Dati aggiornati da Supabase · accesso autenticato';
+    if(status)status.textContent='Dati aggiornati da Supabase · accesso autenticato · '+(gData.ints.length+gData.nonlavoro.length)+' registrazioni';
   }catch(e){
     if(status)status.textContent='Errore caricamento: '+(e.message||'connessione non disponibile');
     const alerts=document.getElementById('alerts-box');
@@ -343,7 +369,7 @@ function renderWeekTable() {
       if (dayNL) {
         const ico = {ferie:'🏖️',malattia:'🤒',pioggia:'🌧️',altro:'📋'}[dayNL.motivo]||'📋';
         const lbl = {ferie:'Ferie',malattia:'Malattia',pioggia:'Pioggia',altro:'Altro'}[dayNL.motivo]||dayNL.motivo;
-        html += '<td class="nl" style="text-align:center;"><div style="font-size:18px;">'+ico+'</div><div style="font-size:10px;color:#e65100;">'+lbl+'</div>'+(dayNL.nota?'<div style="font-size:9px;color:#777;">'+dayNL.nota+'</div>':'')+'</td>';
+        html += '<td class="nl" style="text-align:center;"><div style="font-size:18px;">'+ico+'</div><div style="font-size:10px;color:#e65100;">'+lbl+'</div>'+(dayNL.nota?'<div style="font-size:9px;color:#777;">'+escapeHTML(dayNL.nota)+'</div>':'')+'</td>';
       } else if (isShift) {
         html += '<td class="wip" style="text-align:center;"><div style="font-size:18px;">🔄</div><div style="font-size:10px;">In corso</div></td>';
       } else if (dayInts.length > 0) {
