@@ -136,6 +136,10 @@
         const rows=nl.map(x=>({id:String(x.id),user_id:x.user_id||user.id,work_date:x.data,shift:x.turno,reason:x.motivo==='malattia'?'altro':(x.motivo||'altro'),note:x.nota||x.note||'',record_origin:x.record_origin==='legacy_unverified'?'legacy_unverified':'app'}));
         await request('/rest/v1/non_work_records?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rows)});
       }
+      // Rimuove solo le assenze dell'utente corrente eliminate nell'app; i record degli altri restano intatti.
+      const ownIds=(nl||[]).filter(x=>!x.user_id||x.user_id===user.id).map(x=>String(x.id));
+      const keep=ownIds.length?'&id=not.in.('+ownIds.map(encodeURIComponent).join(',')+')':'';
+      await request('/rest/v1/non_work_records?user_id=eq.'+encodeURIComponent(user.id)+keep,{method:'DELETE',headers:{Prefer:'return=minimal'}});
     });
     return syncing;
   }
