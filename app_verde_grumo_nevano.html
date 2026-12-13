@@ -307,26 +307,16 @@ const MESI=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Ag
 
 function gdb(k,d=[]){try{return JSON.parse(localStorage.getItem('gvn_'+k)||JSON.stringify(d));}catch{return d;}}
 
-// ── GitHub Sync ──────────────────────────────────────────
-const _GH_T=['ghp','_o0Yr','VQbeGzV7','N5oQzA','85Q5lqszY','xKh2xaJIO'].join('');
-const _GH_REPO='lavoripubblicigrumonevano-ai/verde-pubblico-grumo-nevano';
-const _GH_BRANCH='gh-pages';
+// ── Sincronizzazione remota disattivata in sicurezza ─────────────────────────
+// Il precedente token GitHub era incorporato nel client pubblico: non riutilizzarlo.
+// La sincronizzazione verrà riattivata tramite Supabase Auth + RLS.
 let _syncTimer=null;
 async function syncGH(){
-  try{
-    const d={ts:new Date().toISOString(),ints:gints(),nonlavoro:gnl(),sched:gsched(),shift:gshift()};
-    const content=btoa(unescape(encodeURIComponent(JSON.stringify(d))));
-    const url='https://api.github.com/repos/'+_GH_REPO+'/contents/dati_giardiniere.json?ref='+_GH_BRANCH;
-    const hdrs={'Authorization':'token '+_GH_T,'Accept':'application/vnd.github+json'};
-    const r1=await fetch(url,{headers:hdrs});
-    const ex=r1.ok?await r1.json():{};
-    const body={message:'sync',content,branch:_GH_BRANCH};
-    if(ex.sha)body.sha=ex.sha;
-    await fetch('https://api.github.com/repos/'+_GH_REPO+'/contents/dati_giardiniere.json',
-      {method:'PUT',headers:{...hdrs,'Content-Type':'application/json'},body:JSON.stringify(body)});
-    const el=document.getElementById('sync-dot');
-    if(el){el.style.background='#4caf50';el.title='Sincronizzato '+new Date().toLocaleTimeString();}
-  }catch(e){const el=document.getElementById('sync-dot');if(el){el.style.background='#ef5350';el.title='Errore sync';}}
+  const el=document.getElementById('sync-dot');
+  if(el){
+    el.style.background='#ef6c00';
+    el.title='Sincronizzazione remota sospesa: accesso sicuro in configurazione';
+  }
 }
 // ─────────────────────────────────────────────────────────
 function sdb(k,v){localStorage.setItem('gvn_'+k,JSON.stringify(v));if(k!=='shift'||v===null){clearTimeout(_syncTimer);_syncTimer=setTimeout(syncGH,3000);}}
@@ -1053,7 +1043,7 @@ function seedStorico(){
 // ── INIT ──────────────────────────────────────────────────────────────────────
 document.querySelectorAll('.mo').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');});});
 window.addEventListener('DOMContentLoaded',()=>{
-  seedStorico();
+  // Seed dimostrativi disattivati: non inserire più dati fittizi nei registri.
   renderHome();
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('./sw.js').catch(()=>{});
