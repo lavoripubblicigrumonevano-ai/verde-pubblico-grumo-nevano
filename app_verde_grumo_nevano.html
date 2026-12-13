@@ -306,6 +306,9 @@ function areaBadge(areaId,done){
 const GIORNI=["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
 const MESI=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
 
+function escapeHTML(value){
+  return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 function gdb(k,d=[]){try{return JSON.parse(localStorage.getItem('gvn_'+k)||JSON.stringify(d));}catch{return d;}}
 
 // ── Sincronizzazione Supabase ───────────────────────────────────────────────
@@ -410,7 +413,7 @@ function renderHome(){
     nlOggi.forEach(x=>{
       const isPm=x.turno==='pm';
       const icon=x.motivo==='ferie'?'🏖️':x.motivo==='pioggia'?'🌧️':'📋';
-      const txt=x.motivo==='ferie'?'Ferie':x.motivo==='pioggia'?'Pioggia':(x.nota||'Attività interna');
+      const txt=x.motivo==='ferie'?'Ferie':x.motivo==='pioggia'?'Pioggia':escapeHTML(x.nota||'Attività interna');
       btns+=`<div class="nl-banner ${x.motivo}" style="margin-bottom:8px;">
         <h3>${icon} Turno ${isPm?'Pomeriggio':'Mattina'}: ${txt}</h3>
         <p>Nessun intervento di sfalcio per questo turno</p>
@@ -452,7 +455,7 @@ function turnoBlock(turno){
   const nl=gnl().find(x=>x.data===t&&x.turno===turno);
   if(nl){
     const icon=nl.motivo==='ferie'?'🏖️':nl.motivo==='pioggia'?'🌧️':'📋';
-    const txt=nl.motivo==='ferie'?'Ferie':nl.motivo==='pioggia'?'Pioggia':(nl.nota||'Attività interna');
+    const txt=nl.motivo==='ferie'?'Ferie':nl.motivo==='pioggia'?'Pioggia':escapeHTML(nl.nota||'Attività interna');
     const label=isPm?'Pomeriggio':'Mattina';
     return `<div class="nl-banner ${nl.motivo}" style="margin-bottom:8px;">
       <h3>${icon} Turno ${label}: ${txt}</h3>
@@ -643,7 +646,7 @@ function showArea(id){
   const totOre=ai_int.reduce((s,i)=>s+(i.ore||0),0);
   const kpi=a.mq&&totOre>0?(totOre/a.mq*60).toFixed(2):null;
   let hist=ai_int.slice(0,10).map(i=>`<div class="hi"><div class="hi-dt">${dstr(i.data)}</div>
-    <div class="hi-nm">${i.turno==='pm'?'🌅 Pm':'☀️ Am'}${i.ore?` · ${i.ore}h`:''}${i.note?` · ${i.note}`:''}</div>
+    <div class="hi-nm">${i.turno==='pm'?'🌅 Pm':'☀️ Am'}${i.ore?` · ${i.ore}h`:''}${i.note?` · ${escapeHTML(i.note)}`:''}</div>
     <div class="hi-st">${i.terminata?'✅':'🔄'}</div></div>`).join('');
   if(!hist)hist=`<div style="color:var(--tl);font-size:13px;text-align:center;padding:10px">Nessun intervento registrato</div>`;
   document.getElementById('areaContent').innerHTML=`
@@ -987,7 +990,7 @@ function renderLastInts(){
   return all.map(r=>{
     if(r._type==='nl'){
       const icon=r.motivo==='ferie'?'🏖️':r.motivo==='pioggia'?'🌧️':'📋';
-      const txt=r.motivo==='ferie'?'Ferie':r.motivo==='pioggia'?'Pioggia':(r.nota||'Attività interna');
+      const txt=r.motivo==='ferie'?'Ferie':r.motivo==='pioggia'?'Pioggia':escapeHTML(r.nota||'Attività interna');
       const tl=r.turno==='pm'?'🌅':'☀️';
       return`<div class="hi"><div class="hi-dt">${dstr(r.data)}</div><div class="hi-nm" style="color:var(--bl)">${tl} ${icon} ${txt}</div><div class="hi-st">${icon}</div></div>`;
     }
