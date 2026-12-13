@@ -89,11 +89,11 @@
       saveSession(null);user=null;profile=null;
       throw new Error('Questo account non ha i permessi richiesti.');
     }
+    if(typeof window.GVNAuth.onReady==='function')await window.GVNAuth.onReady(result);
     const gate=document.getElementById('gvn-auth-gate');if(gate)gate.remove();
     let logout=document.getElementById('gvn-logout');
     if(!logout){logout=document.createElement('button');logout.id='gvn-logout';logout.type='button';logout.textContent='Esci · '+(result.profile.full_name||result.user.email||'Account');logout.addEventListener('click',signOut);document.body.appendChild(logout);}
     else logout.textContent='Esci · '+(result.profile.full_name||result.user.email||'Account');
-    if(typeof window.GVNAuth.onReady==='function')await window.GVNAuth.onReady(result);
   }
   async function init(options={}){
     addStyles();ensureGate();
