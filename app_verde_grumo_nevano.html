@@ -1070,7 +1070,7 @@ window.addEventListener('DOMContentLoaded',()=>{
       renderHome();
       if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
     }catch(e){
-      alert('Impossibile caricare i dati dal server: '+(e.message||'errore di connessione'));
+      throw new Error('Impossibile caricare i dati dal server: '+(e.message||'errore di connessione'));
     }
   }});
 });
