@@ -89,6 +89,62 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-s
 .week-table td{padding:10px 8px}
 @media(max-width:900px){.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.hdr{padding:12px 14px;gap:10px}.hdr img{height:40px}.hdr-tx h1{font-size:15px}.hdr-tx p{font-size:10px}.hdr-right{font-size:9px}.hdr-right #sync-time{font-size:10px}.container{padding:15px 12px 28px}.page-intro{display:block;margin:2px 0 14px}.page-intro h2{font-size:19px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpi{padding:14px;min-height:94px}.kpi-val{font-size:26px}.section{padding:14px;border-radius:14px}.sec-title{font-size:14px;flex-wrap:wrap}.refresh-btn{padding:8px 10px}.search-input{width:100%;min-width:0}.toolbar{align-items:stretch}.action-btn{flex:1}.log-date{min-width:62px}.week-table{font-size:11px}}
+
+/* Restyling supervisore: gerarchia, leggibilità e analisi */
+:root{--forest:#17452a;--leaf:#2f7d46;--mint:#eaf4ec;--ink:#193323;--muted:#718174;--line:#e4ece5;--paper:#f5f8f5}
+body{background:var(--paper);color:var(--ink);font-size:14px}
+.hdr{padding-top:18px;padding-bottom:18px;background:linear-gradient(112deg,#102f1d,#1c5932 62%,#347d48);box-shadow:0 8px 28px rgba(17,58,32,.16)}
+.hdr img{height:48px}
+.container{max-width:1380px;padding:28px 28px 52px}
+.page-intro{align-items:center;margin:8px 0 22px}
+.page-intro h2{font-size:26px;font-weight:800;letter-spacing:-.8px}
+.page-intro p{font-size:13px;margin-top:5px}
+.page-intro .action-btn{padding:11px 16px;background:#fff;border-color:#d6e4d8;box-shadow:0 2px 8px #183d2410}
+.alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:9px;margin-bottom:18px}
+.alert{margin:0;min-height:48px;border-radius:11px}
+.kpi-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.kpi{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;padding:18px 17px 17px;min-height:126px;box-shadow:0 5px 18px rgba(25,60,35,.045);transition:transform .18s,box-shadow .18s}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(25,60,35,.09)}
+.kpi:before{width:34px;height:4px;margin-bottom:17px}
+.kpi-val{font-size:34px;letter-spacing:-1.3px}
+.kpi-lbl{font-size:11px;line-height:1.45;letter-spacing:.25px;text-transform:uppercase}
+.section{border:1px solid var(--line);border-radius:18px;padding:23px;margin-bottom:18px;box-shadow:0 5px 22px rgba(24,62,34,.035)}
+.sec-title{font-size:16px;margin-bottom:17px;color:#183d24}
+.refresh-btn{margin-left:auto;padding:10px 15px}
+#period-bar{max-width:470px!important;background:#f0f5f0;padding:4px;border-radius:11px}
+#period-bar button{padding:9px 12px!important;border-radius:8px!important}
+.table-wrap{border-color:var(--line)}
+.siti-table{font-size:13px}
+.siti-table th{padding:12px 14px;background:#f0f6f1}
+.siti-table td{padding:12px 14px}
+.toolbar{gap:10px}
+.search-input{padding:11px 13px;background:#fbfdfb}
+.log-entry{padding:14px 8px;border-radius:9px}
+.log-entry:hover{background:#f7faf7}
+.log-date{min-width:84px}
+.status-bar{max-width:1380px;margin:10px auto 0;padding:15px 28px;border-top:1px solid var(--line)}
+.analytics-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.9fr);gap:16px;margin-bottom:18px}
+.analytics-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;min-width:0;box-shadow:0 5px 20px rgba(24,62,34,.035)}
+.analytics-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:17px}
+.analytics-head strong{font-size:14px;color:#23452d}
+.analytics-head small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.chart-bars{height:176px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;align-items:end;border-bottom:1px solid var(--line);padding:10px 2px 0}
+.chart-col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;min-width:0}
+.chart-value{font-size:10px;font-weight:750;color:#42634a;white-space:nowrap}
+.chart-track{height:125px;width:min(100%,36px);display:flex;align-items:flex-end;background:#f0f5f0;border-radius:7px 7px 3px 3px;overflow:hidden}
+.chart-fill{width:100%;min-height:3px;background:linear-gradient(180deg,#73b982,#2f7d46);border-radius:6px 6px 2px 2px}
+.chart-label{font-size:10px;color:#718174;white-space:nowrap}
+.rank-list{display:flex;flex-direction:column;gap:13px}
+.rank-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center}
+.rank-name{font-size:11px;font-weight:650;color:#38513d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px}
+.rank-track{height:7px;border-radius:9px;background:#eef3ee;overflow:hidden}
+.rank-fill{height:100%;background:#5b9c69;border-radius:9px}
+.rank-value{text-align:right;font-size:11px;font-weight:750;color:#315b3b}
+.analytics-empty{padding:32px 12px;text-align:center;color:#8a978c;font-size:12px;background:#f8faf8;border-radius:10px}
+@media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.analytics-grid{grid-template-columns:1fr}.container{padding:18px 14px 34px}.page-intro h2{font-size:22px}.section{padding:17px}.kpi-grid{gap:10px}.kpi{min-height:112px;padding:15px}.kpi-val{font-size:29px}}
+@media(max-width:420px){.hdr img{height:34px}.hdr-tx h1{font-size:13px}.hdr-right{display:none}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-val{font-size:26px}.chart-bars{gap:5px}.chart-label{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -119,6 +175,19 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-s
     <div class="kpi"><div class="kpi-val bl" id="k-aree">—</div><div class="kpi-lbl">Aree coperte mese</div></div>
   </div>
 
+
+  <!-- ANALISI RAPIDA -->
+  <div class="analytics-grid" id="analytics-grid">
+    <section class="analytics-card">
+      <div class="analytics-head"><div><strong>Andamento delle ore</strong><small>Ore di intervento registrate · ultime 8 settimane</small></div><span class="tag g">Trend</span></div>
+      <div id="hours-trend"><div class="analytics-empty">In attesa dei dati…</div></div>
+    </section>
+    <section class="analytics-card">
+      <div class="analytics-head"><div><strong>Aree più attive</strong><small>Interventi registrati nel mese corrente</small></div></div>
+      <div id="site-ranking"><div class="analytics-empty">In attesa dei dati…</div></div>
+    </section>
+  </div>
+
   <!-- DASHBOARD SETTIMANALE -->
   <div class="section">
     <div class="sec-title">📅 Settimana corrente
@@ -147,7 +216,7 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-s
   </div>
 </div>
 
-<div class="status-bar" id="status-bar">Auto-aggiornamento ogni 60 secondi</div>
+<div class="status-bar" id="status-bar">Dati riservati · aggiornamento manuale con il pulsante “Aggiorna”</div>
 
 <script src="./supabase-client.js?v=1"></script>
 <script>
@@ -214,6 +283,7 @@ function render() {
   if (!gData) return;
   renderAlerts();
   renderKPIs();
+  renderAnalytics();
   renderWeek();
   renderSiti();
   renderLog();
@@ -514,6 +584,48 @@ function renderTrim() {
   }
   html += '</tbody></table></div>';
   document.getElementById('week-view').innerHTML = html;
+}
+
+
+function renderAnalytics(){
+  const ints=gData?.ints||[];
+  const now=new Date();
+  const monday=getMonday(now);
+  const weeks=[];
+  for(let n=7;n>=0;n--){
+    const start=new Date(monday);start.setDate(start.getDate()-7*n);
+    const end=new Date(start);end.setDate(end.getDate()+6);
+    const key=isoDate(start);
+    const hours=ints.filter(i=>i.data>=key&&i.data<=isoDate(end)).reduce((s,i)=>s+(Number(i.ore)||0),0);
+    weeks.push({start,hours});
+  }
+  const maxHours=Math.max(1,...weeks.map(w=>w.hours));
+  const trend=document.getElementById('hours-trend');
+  if(trend){
+    if(!ints.length){trend.innerHTML='<div class="analytics-empty">Non ci sono ancora interventi registrati da rappresentare.</div>';}
+    else{
+      trend.innerHTML='<div class="chart-bars">'+weeks.map(w=>{
+        const pct=w.hours?Math.max(4,Math.round(w.hours/maxHours*100)):0;
+        const label=String(w.start.getDate()).padStart(2,'0')+'/'+String(w.start.getMonth()+1).padStart(2,'0');
+        return '<div class="chart-col"><span class="chart-value">'+w.hours+'h</span><div class="chart-track"><div class="chart-fill" style="height:'+pct+'%"></div></div><span class="chart-label">'+label+'</span></div>';
+      }).join('')+'</div>';
+    }
+  }
+  const month=isoDate(now).slice(0,7);
+  const byArea={};
+  ints.filter(i=>String(i.data||'').startsWith(month)).forEach(i=>{
+    const id=i.areaId;
+    byArea[id]=(byArea[id]||0)+1;
+  });
+  const ranked=Object.entries(byArea).map(([id,count])=>({name:AREA_NAME[id]||('Area '+id),count})).sort((a,b)=>b.count-a.count).slice(0,6);
+  const rank=document.getElementById('site-ranking');
+  if(rank){
+    if(!ranked.length){rank.innerHTML='<div class="analytics-empty">Nessun intervento registrato nel mese corrente.</div>';}
+    else{
+      const max=Math.max(1,...ranked.map(x=>x.count));
+      rank.innerHTML='<div class="rank-list">'+ranked.map(x=>'<div class="rank-row"><div><div class="rank-name" title="'+escapeHTML(x.name)+'">'+escapeHTML(x.name)+'</div><div class="rank-track"><div class="rank-fill" style="width:'+Math.round(x.count/max*100)+'%"></div></div></div><div class="rank-value">'+x.count+'</div></div>').join('')+'</div>';
+    }
+  }
 }
 
 function renderSiti() {
